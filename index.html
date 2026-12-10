@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAYRK &amp; CO — Бизнес. Который работает умнее.</title>
+<meta name="description" content="BAYRK & CO создаёт AI-решения, интеллектуальных агентов и автоматизацию бизнес-процессов. Алматы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#E8E5DD;--ink:#0F1013;--paper:#F4F2EC;--ver:#FF4D1F;--gr:#575B66;--ll:rgba(15,16,19,.16);--serif:"Playfair Display","Times New Roman",serif;--f:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;--gut:clamp(20px,3vw,44px);--bg:#E8E5DD;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--f);-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ver);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#gridref{position:fixed;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
+.wrap{max-width:1380px;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;height:100%}
+.pane-ref{grid-column:7/13;margin:96px 0 72px;height:calc(100% - 168px)}
+#veil{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0}
+#veil .fill{fill:#0F1013}#veil .edge{fill:none;stroke:#FF4D1F;stroke-width:2;vector-effect:non-scaling-stroke}
+/* header + text live in a layer that inverts against whatever is behind it: always readable on light and dark */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) var(--gut) 14px;color:#fff;mix-blend-mode:difference}
+.logo{display:flex;align-items:baseline;gap:8px;font-size:1.1rem;white-space:nowrap}
+.logo b{font-weight:600;letter-spacing:.2em}.logo span{font-weight:400;opacity:.6;letter-spacing:.2em;font-size:.7em}
+.nav nav{display:flex;align-items:center;gap:clamp(14px,2vw,26px);font:400 .76rem var(--m)}
+.nav nav a{opacity:.85}.nav nav a:hover{opacity:1}
+.cta{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border:1px solid #fff;font:500 .86rem var(--f);transition:background .25s,color .25s}
+.cta:hover{background:#fff;color:#000}
+@media(max-width:899px){.nav nav a.wa,.nav nav a.cta{display:none}}
+#scenes{position:relative;z-index:3;pointer-events:none;color:#fff;mix-blend-mode:difference}
+.scene{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+.txt{grid-column:1/6;align-self:end;padding-bottom:clamp(44px,9vh,100px);pointer-events:auto;will-change:opacity}
+.txt i,.kick{display:block;margin:0 0 18px;font:400 .74rem var(--m);font-style:normal;opacity:.6;letter-spacing:.04em}
+.txt h1,.txt h2{margin:0 0 18px;font-family:var(--serif);font-weight:500;letter-spacing:-.025em}
+.txt h1{font-size:clamp(2.5rem,5.5vw,5.9rem);line-height:.98}
+.txt h2{font-size:clamp(2rem,3.7vw,3.7rem);line-height:1.02}
+.txt h2 em,.txt h1 em{font-style:italic}
+.txt p{margin:0 0 12px;opacity:.68;line-height:1.55;max-width:46ch;font-size:1rem}
+.txt .lede{opacity:1;font-size:1.12rem;line-height:1.4}
+.pts,.how{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:0;font-size:.95rem;line-height:1.35}
+.pts li,.how li{position:relative;padding:9px 0 9px 0;border-top:1px solid rgba(255,255,255,.26);opacity:.78}
+.pts li:last-child,.how li:last-child{border-bottom:1px solid rgba(255,255,255,.26)}
+.how{counter-reset:h}.how li{counter-increment:h;padding-left:34px}.how li::before{content:"0" counter(h);position:absolute;left:0;top:10px;font:400 .7rem var(--m);opacity:.6}
+.txt .res,.txt .ex{font-size:.93rem}.res b,.ex b{font-weight:500;opacity:1;color:#fff}
+.hint{margin-top:30px;display:flex;align-items:center;gap:14px;font:400 .74rem var(--m);opacity:.65}.hint::before{content:"";width:56px;height:1px;background:#fff}
+.sub1{max-width:42ch;font-size:1.08rem!important;opacity:.85!important}
+.pr{list-style:none;margin:20px 0 14px;padding:0;color:#fff}
+.pr li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.26)}.pr i{margin:0;display:inline}
+.det{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.26);min-height:5em}.det b{display:block;font-weight:500;margin-bottom:4px}.det p{font-size:.88rem}
+.wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.16em;margin-bottom:-.16em}.wd>span{display:inline-block;will-change:transform}
+.js .wd>span{transform:translateY(118%)}
+/* labels attached to the 3D structure */
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none}
+.lb{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;opacity:0;visibility:hidden;transform-origin:0 0}
+.lb::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--ver);transition:transform .3s}
+.lb::after{content:"";position:absolute;left:0;top:-30px;width:1px;height:30px;background:var(--ver)}
+.lb b{background:var(--bg);padding:2px 6px;position:absolute;left:10px;bottom:30px;width:max-content;max-width:170px;font:400 .74rem/1.25 var(--m);color:var(--fg,#0F1013);letter-spacing:.02em}
+.lb.r b{left:auto;right:10px;text-align:right}
+.lb:hover::before,.lb.on::before{transform:scale(1.8)}
+html[data-th="d"]{--fg:#F2EFE8}html[data-th="l"]{--fg:#0F1013}
+/* product-grade UI demonstrations */
+#ui{position:fixed;z-index:4;pointer-events:none}
+.uiw{position:absolute;inset:0;opacity:0;visibility:hidden;border:1px solid rgba(255,255,255,.18);background:#14161B;color:#EAE7DF;display:flex;flex-direction:column;font-family:var(--f);overflow:hidden}
+.ub{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.14);font-size:.82rem}
+.ub b{font-weight:500}.ub span{font:400 .7rem var(--m);opacity:.55}.ub em{margin-left:auto;font:400 .7rem var(--m);font-style:normal;color:var(--ver)}
+.ug{display:grid;grid-template-columns:30% 1fr;flex:1;min-height:0}
+.ul{border-right:1px solid rgba(255,255,255,.14);padding:12px;display:flex;flex-direction:column;gap:8px}
+.ur{padding:10px;border:1px solid rgba(255,255,255,.1);font-size:.78rem}.ur i{display:block;font:400 .64rem var(--m);font-style:normal;opacity:.5;margin-bottom:3px}.ur.on{border-color:var(--ver)}
+.um{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.bb{max-width:86%;padding:10px 13px;font-size:.84rem;line-height:1.38;opacity:0}.bb.c{align-self:flex-start;background:rgba(255,255,255,.07)}.bb.a{align-self:flex-end;background:rgba(255,77,31,.16);border:1px solid rgba(255,77,31,.55)}
+.an{border:1px dashed rgba(255,255,255,.22);padding:10px 12px;font-size:.76rem;opacity:0}.an i{display:block;font:400 .64rem var(--m);font-style:normal;color:var(--ver);margin-bottom:6px}.an s{display:block;text-decoration:none;opacity:0;padding:2px 0}
+.ok{display:flex;gap:8px;flex-wrap:wrap}.ok span{font:400 .68rem var(--m);padding:5px 9px;border:1px solid var(--ver);color:var(--ver);opacity:0}
+.go .bb,.go .an,.go .an s,.go .ok span,.go .rowx,.go .kt,.go .xf{animation:msg .55s var(--d) both}
+@keyframes msg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kb{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.kc{border:1px dashed rgba(255,255,255,.2);padding:10px}.kc h6{margin:0;font:400 .66rem var(--m);opacity:.6}
+.kl{position:absolute;top:22%;left:2%;width:30%;padding:11px 12px;background:rgba(255,77,31,.14);border:1px solid var(--ver);font-size:.78rem;animation:klm 10s infinite}
+.kl b{font-weight:500;display:block;margin-bottom:6px}.kl s{display:block;text-decoration:none;font:400 .66rem var(--m);padding:2px 0;opacity:0}
+.kl .t1{animation:t1 10s infinite}.kl .t2{animation:t2 10s infinite}.kl .t3{animation:t3 10s infinite}
+@keyframes klm{0%{left:2%;opacity:0}5%{left:2%;opacity:1}28%{left:2%}38%{left:35.4%}62%{left:35.4%}72%{left:68.8%}95%{left:68.8%;opacity:1}100%{left:68.8%;opacity:0}}
+@keyframes t1{0%,12%{opacity:0}18%,100%{opacity:1}}@keyframes t2{0%,42%{opacity:0}48%,100%{opacity:1}}@keyframes t3{0%,76%{opacity:0}82%,100%{opacity:1}}
+.kt{position:absolute;left:14px;right:14px;bottom:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);font:400 .7rem var(--m);opacity:0;animation:tk 10s infinite}
+@keyframes tk{0%,78%{opacity:0;transform:translateY(8px)}84%,96%{opacity:1;transform:none}100%{opacity:0}}
+.dg{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;padding:14px;flex:1;min-height:0}
+.sh{position:relative;border:1px solid rgba(255,255,255,.14);background:#1B1E24;padding:16px;overflow:hidden;font-size:.7rem;display:flex;flex-direction:column;gap:9px}
+.sh b{font:500 .8rem var(--f)}.sh i{display:block;height:6px;background:rgba(255,255,255,.14)}.sh i.w{width:60%}.sh i.n{width:35%}
+.hlx{position:absolute;left:14px;right:14px;height:22px;border:1px solid var(--ver);opacity:0;animation:hl 7s infinite}
+.hlx.h1{top:62px;animation-delay:.8s}.hlx.h2{top:118px;animation-delay:2s}.hlx.h3{top:210px;animation-delay:3.2s}
+@keyframes hl{0%,8%{opacity:0}16%,60%{opacity:1}75%,100%{opacity:0}}
+.scn{position:absolute;left:0;right:0;height:2px;background:var(--ver);box-shadow:0 0 18px 4px rgba(255,77,31,.55);animation:sc 3.5s ease-in-out infinite}@keyframes sc{0%{top:0}50%{top:100%}100%{top:0}}
+.xt{display:flex;flex-direction:column;gap:8px}.xt h6{margin:0 0 4px;font:400 .66rem var(--m);opacity:.6}
+.xf{padding:9px 11px;border:1px solid rgba(255,255,255,.16);font-size:.76rem;opacity:0;display:flex;justify-content:space-between;gap:8px}.xf span{color:var(--ver);font-family:var(--m)}
+.xr{margin-top:auto;font:400 .68rem var(--m);opacity:0}.go .xr{animation:msg .55s var(--d) both}
+.sy{position:relative;flex:1;min-height:0;padding:10px}.sy svg{width:100%;height:100%}
+.sy .nd rect{fill:#1B1E24;stroke:rgba(255,255,255,.3)}.sy text{fill:#EAE7DF;font:500 13px var(--f);text-anchor:middle}.sy .ln{stroke:rgba(255,255,255,.3);fill:none;stroke-dasharray:3 5}.sy .hub{fill:rgba(255,77,31,.14);stroke:var(--ver)}
+.lg{border-top:1px solid rgba(255,255,255,.14);padding:10px 14px;display:grid;gap:5px;font:400 .68rem var(--m)}
+.rowx{opacity:0;display:flex;gap:10px}.rowx span{color:var(--ver)}
+/* progress */
+#hud{position:fixed;z-index:30;left:var(--gut);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);font:400 .72rem var(--m);color:var(--fg,#0F1013);pointer-events:none;transition:opacity .4s;display:flex;align-items:center;gap:14px}
+#hud i{display:block;width:84px;height:1px;background:var(--fg,#0F1013);opacity:.3;position:relative}#hud i::after{content:"";position:absolute;left:0;top:-1px;height:3px;background:var(--ver);width:var(--pg,0%)}
+@media(max-width:899px){#hud{display:none}}
+/* light pages: pricing and request */
+.ls{position:relative;z-index:6;background:var(--paper);color:var(--ink);scroll-snap-align:start;min-height:100vh;min-height:100svh;padding:clamp(110px,15vh,170px) 0 clamp(56px,8vh,96px)}
+.ls .box{max-width:1380px;margin:0 auto;padding:0 var(--gut)}
+.ls.first::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:44vh;background:linear-gradient(to bottom,transparent,var(--paper));pointer-events:none}
+.ls .kick{color:var(--gr);opacity:1;margin-bottom:22px}
+.ls h2{margin:0 0 20px;font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,5.4rem);line-height:.98;letter-spacing:-.03em;color:var(--ink)}.ls h2 em{font-style:italic;color:var(--ver)}
+.ls .sub{margin:0;max-width:54ch;line-height:1.55;color:var(--gr);font-size:1.06rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:500 .92rem var(--f);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pill:hover{background:var(--ink);color:#fff}.pill.pri{background:var(--ink);color:#fff}.pill.pri:hover{background:var(--ver);border-color:var(--ver)}.pill[disabled]{opacity:.55;cursor:wait}
+.pc-l{margin-top:clamp(30px,5vw,60px);border-bottom:1px solid var(--ll)}
+.pc-r{position:relative;display:grid;gap:10px 28px;padding:32px 0;border-top:1px solid var(--ll);align-items:center}
+.pc-r::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--ver);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.22,1,.36,1)}.pc-r:hover::before,.pc-r.on::before{transform:scaleX(1)}
+.pc-m b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3.2vw,2.9rem);letter-spacing:-.02em;line-height:1.02}.pc-m span{display:block;margin-top:12px;color:var(--gr);line-height:1.5;max-width:54ch}
+.pc-p{font:400 .88rem var(--m);color:var(--ver)}
+.pc-t{justify-self:start;min-height:46px;background:none;border:1px solid var(--ll);padding:0 22px;cursor:pointer;font:500 .9rem var(--f);color:var(--ink);transition:border-color .3s,background .3s}.pc-t:hover,.pc-r.on .pc-t{border-color:var(--ink)}
+.pc-d{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}.pc-d>div{overflow:hidden}
+.pc-d ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--gr)}.pc-d li::before{content:"— ";color:var(--ver)}.pc-d h4{margin:16px 0 0;font:400 .74rem var(--m);color:var(--gr)}.pc-r.on .pc-d{grid-template-rows:1fr}
+.perks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px 40px;font:400 .8rem var(--m);color:var(--ink)}.perks li::before{content:"— ";color:var(--ver)}
+@media(min-width:900px){.perks{grid-template-columns:repeat(3,auto);justify-content:start}}
+.note{margin:20px 0 0;color:var(--gr);font-size:.95rem;max-width:62ch}
+.cgrid{display:grid;gap:40px;margin-top:clamp(26px,4vw,48px)}
+#rq-f{display:grid;gap:24px;max-width:800px}
+#rq-f label{display:grid;gap:6px;font:400 .74rem var(--m);color:var(--gr)}
+#rq-f input,#rq-f select,#rq-f textarea{background:transparent;border:0;border-bottom:1px solid rgba(15,16,19,.3);border-radius:0;padding:12px 0;color:var(--ink);font:400 1.1rem var(--f);resize:vertical;transition:border-color .3s;width:100%;min-height:46px}
+#rq-f select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230F1013' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center}
+#rq-f input:focus,#rq-f select:focus,#rq-f textarea:focus{border-bottom-color:var(--ver);outline:0}#rq-f .bad{border-bottom-color:#c92b44}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ct-b{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#rq-s{min-height:1.5em;margin:0;color:var(--gr);font-size:.98rem;line-height:1.5}#rq-s.ok{color:#0c7a43}#rq-s.err{color:#b3263e}#rq-s a{text-decoration:underline}
+.ci{display:flex;flex-wrap:wrap;gap:22px 60px}.ci span,.foot span{display:block;margin-bottom:6px;font:400 .74rem var(--m);color:var(--gr)}.ci a,.ci p{margin:0;font-size:1.18rem}.ci a:hover{color:var(--ver)}
+.foot{margin-top:clamp(52px,8vw,100px);padding-top:26px;border-top:1px solid var(--ll);display:grid;gap:22px 40px}.foot a,.foot p{margin:0}.foot .cp{font:400 .74rem var(--m);color:var(--gr)}.foot .logo{font-size:1.2rem;color:var(--ink)}
+@media(min-width:900px){.pc-r{grid-template-columns:1.5fr .8fr auto}#rq-f{grid-template-columns:1fr 1fr}#rq-f .w{grid-column:1/-1}.foot{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}}
+/* mobile: object above, text below, no horizontal scroll */
+@media(max-width:899px){
+ .pane-ref{grid-column:1/-1;margin:72px 0 0;height:40vh;height:40svh}
+ .wrap{column-gap:12px}
+ .txt{grid-column:1/-1;align-self:start;margin-top:calc(72px + 40svh + 14px);padding-bottom:0}
+ .txt h1{font-size:clamp(2.2rem,10.4vw,3.4rem)}.txt h2{font-size:clamp(1.55rem,7vw,2.1rem);margin-bottom:10px}.txt p{font-size:.92rem;margin-bottom:8px}.txt .lede{font-size:1rem}
+ .pts,.how{font-size:.88rem;margin:4px 0 10px}.pts li,.how li{padding:6px 0}
+ .ug{grid-template-columns:1fr}.ul{display:none}.dg{grid-template-columns:1fr}.sh{display:none}
+ #ui{font-size:.9em}
+}
+@media(max-width:899px) and (max-height:760px){.txt .ex,.txt .how1{display:none}}
+@media(max-width:899px) and (max-height:660px){.pts{display:none}.txt .res{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kl,.kt,.hlx,.scn{animation:none}.go .bb,.go .an,.go .an s,.go .ok span,.go .rowx,.go .xf,.go .xr{animation-duration:.01s}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="veil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="vp" class="fill"/><path id="ve" class="edge"/></svg>
+<div id="gridref" aria-hidden="true"><div class="wrap"><div class="pane-ref"></div></div></div>
+<div id="labels"></div>
+<header class="nav" id="nav"><a class="logo" href="#top" aria-label="BAYRK &amp; CO — в начало"><b>BAYRK</b><span>&amp; CO</span></a><nav><a class="tel" href="tel:+77000304942">+7 700 030 49 42</a><a class="wa" href="https://wa.me/77000304942" target="_blank" rel="noopener">WhatsApp</a><a class="cta" href="#contact">Обсудить проект</a></nav></header>
+
+<div id="ui" aria-hidden="true">
+ <div class="uiw" data-k="0"><div class="ub"><b>Входящие</b><span>Поддержка</span><em>● AI активен</em></div><div class="ug"><aside class="ul"><div class="ur on"><i>Новое</i>Оформление заявки</div><div class="ur"><i>Вчера</i>Вопрос по интеграции</div><div class="ur"><i>Вчера</i>Статус проекта</div></aside><section class="um"><div class="bb c" style="--d:.5s">Здравствуйте! Подскажите, как оформить заявку на автоматизацию?</div><div class="an" style="--d:1.6s"><i>AI АНАЛИЗИРУЕТ ОБРАЩЕНИЕ</i><s style="--d:1.9s">Тема — оформление заявки</s><s style="--d:2.7s">Намерение — консультация</s><s style="--d:3.5s">Приоритет — обычный</s></div><div class="bb a" style="--d:4.8s">Здравствуйте! Опишите задачу в двух словах — я оформлю заявку и передам менеджеру.</div><div class="ok"><span style="--d:6.8s">✓ Обращение обработано</span><span style="--d:7.3s">✓ Заявка создана в CRM</span></div></section></div></div>
+ <div class="uiw" data-k="1"><div class="ub"><b>Воронка</b><span>Продажи</span><em>● AI сортирует</em></div><div class="kb"><div class="kc"><h6>НОВЫЕ</h6></div><div class="kc"><h6>КВАЛИФИКАЦИЯ</h6></div><div class="kc"><h6>У МЕНЕДЖЕРА</h6></div><div class="kl"><b>Новая заявка · сайт</b><s class="t1">Категория — AI Agents</s><s class="t2">Потребность — бот для клиентов</s><s class="t3">Карточка лида создана</s></div><div class="kt">→ Менеджеру создана задача: связаться с клиентом</div></div></div>
+ <div class="uiw" data-k="2"><div class="ub"><b>Документы</b><span>Распознавание</span><em>● AI читает</em></div><div class="dg"><div class="sh"><b>Счёт на оплату</b><i></i><i class="w"></i><i></i><i class="n"></i><i class="w"></i><i></i><i class="n"></i><i></i><i class="w"></i><i></i><span class="hlx h1"></span><span class="hlx h2"></span><span class="hlx h3"></span><span class="scn"></span></div><div class="xt"><h6>ИЗВЛЕЧЕНО И СТРУКТУРИРОВАНО</h6><div class="xf" style="--d:1.2s">Контрагент <span>✓</span></div><div class="xf" style="--d:2.4s">Дата документа <span>✓</span></div><div class="xf" style="--d:3.6s">Сумма <span>✓</span></div><div class="xr" style="--d:4.8s">→ передано в CRM и учёт</div></div></div></div>
+ <div class="uiw" data-k="3"><div class="ub"><b>Операции</b><span>Автоматические сценарии</span><em>● сценарий идёт</em></div><div class="sy"><svg viewBox="0 0 520 250" preserveAspectRatio="xMidYMid meet"><g class="ln"><path id="p1" d="M110 50 L260 125"/><path id="p2" d="M410 50 L260 125"/><path id="p3" d="M110 200 L260 125"/><path id="p4" d="M410 200 L260 125"/></g><circle class="hub" cx="260" cy="125" r="34"/><text x="260" y="129">Сценарий</text><g class="nd"><rect x="50" y="32" width="120" height="36"/><rect x="350" y="32" width="120" height="36"/><rect x="50" y="182" width="120" height="36"/><rect x="350" y="182" width="120" height="36"/></g><text x="110" y="55">CRM</text><text x="410" y="55">Telegram</text><text x="110" y="205">Почта</text><text x="410" y="205">Учёт</text><circle r="4" fill="#FF4D1F"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="4" fill="#EAE7DF"><animateMotion dur="2.6s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle><circle r="4" fill="#FF4D1F"><animateMotion dur="2.6s" begin="1.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle><circle r="4" fill="#EAE7DF"><animateMotion dur="2.6s" begin=".4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></svg></div><div class="lg"><div class="rowx" style="--d:.4s"><span>CRM</span>новая сделка</div><div class="rowx" style="--d:1.6s"><span>Сценарий</span>запущен автоматически</div><div class="rowx" style="--d:2.8s"><span>Telegram</span>клиенту отправлено сообщение</div><div class="rowx" style="--d:4s"><span>Учёт</span>создан счёт</div><div class="rowx" style="--d:5.2s"><span>Задача</span>сотруднику поставлена</div></div></div>
+</div>
+
+<main id="scenes">
+<section class="scene" aria-label="BAYRK &amp; CO · Алматы"><div class="wrap"><div class="txt"><i>BAYRK &amp; CO · Алматы</i><h1>Бизнес. Который <em>работает умнее.</em></h1><p class="sub1">BAYRK &amp; CO создаёт AI-решения, интеллектуальных агентов и автоматизацию бизнес-процессов.</p><div class="hint">Прокрутите вниз</div></div></div></section>
+<section class="scene" aria-label="01 — Направление"><div class="wrap"><div class="txt"><i>01 — Направление</i><h2>AI&nbsp;Automation</h2><p class="lede">Автоматизируем повторяющиеся операции, обработку документов и информации.</p><ul class="pts"><li>Приём и сортировка входящих данных</li><li>Обработка документов и заявок</li><li>Передача результата в нужную систему</li></ul><p class="res"><b>Результат:</b> меньше ручной работы и ошибок, быстрее выполнение задач.</p><p class="ex"><b>Пример:</b> заявка с сайта сама попадает в CRM и ставит задачу менеджеру.</p></div></div></section>
+<section class="scene" aria-label="02 — Направление"><div class="wrap"><div class="txt"><i>02 — Направление</i><h2>AI&nbsp;Agents</h2><p class="lede">Интеллектуальные агенты общаются с клиентами и выполняют бизнес-задачи.</p><ul class="pts"><li>Отвечают на вопросы клиентов</li><li>Принимают заявки и уточняют детали</li><li>Работают с данными компании</li></ul><p class="res"><b>Результат:</b> сервис доступен 24/7, команда занимается важным.</p><p class="ex"><b>Пример:</b> агент консультирует клиента в Telegram и передаёт заявку сотруднику.</p></div></div></section>
+<section class="scene" aria-label="03 — Направление"><div class="wrap"><div class="txt"><i>03 — Направление</i><h2>Business&nbsp;Integration</h2><p class="lede">Соединяем CRM, мессенджеры, платформы и сервисы в одну систему.</p><ul class="pts"><li>Связываем разрозненные сервисы</li><li>Настраиваем обмен данными</li><li>Выстраиваем единые процессы</li></ul><p class="res"><b>Результат:</b> данные не теряются и не дублируются, процессы едины.</p><p class="ex"><b>Пример:</b> заказ из мессенджера появляется в CRM и в учёте без ручного ввода.</p></div></div></section>
+<section class="scene" aria-label="04 — Направление"><div class="wrap"><div class="txt"><i>04 — Направление</i><h2>Digital&nbsp;Solutions</h2><p class="lede">Разрабатываем цифровые продукты под задачи бизнеса.</p><ul class="pts"><li>Telegram-боты и веб-сервисы</li><li>Клиентские кабинеты</li><li>Индивидуальные цифровые инструменты</li></ul><p class="res"><b>Результат:</b> интерфейс, логика и данные собраны в один работающий продукт.</p><p class="ex"><b>Пример:</b> клиентский кабинет, где заказчик видит статус своего проекта.</p></div></div></section>
+<section class="scene" aria-label="AI в действии · 01"><div class="wrap"><div class="txt"><i>AI в действии · 01</i><h2>Customer Support</h2><p class="lede">AI понимает обращение, отвечает клиенту и создаёт заявку.</p><ul class="pts"><li>Анализ темы и намерения</li><li>Ответ клиенту</li><li>Передача заявки в CRM</li></ul></div></div></section>
+<section class="scene" aria-label="AI в действии · 02"><div class="wrap"><div class="txt"><i>AI в действии · 02</i><h2>Smart Sales</h2><p class="lede">AI сортирует новые заявки и ставит задачи менеджерам.</p><ul class="pts"><li>Определение категории и потребности</li><li>Карточка лида</li><li>Задача менеджеру</li></ul></div></div></section>
+<section class="scene" aria-label="AI в действии · 03"><div class="wrap"><div class="txt"><i>AI в действии · 03</i><h2>Document Automation</h2><p class="lede">AI распознаёт документ и передаёт данные в систему.</p><ul class="pts"><li>Чтение документа</li><li>Извлечение контрагента, даты и суммы</li><li>Передача в CRM и учёт</li></ul></div></div></section>
+<section class="scene" aria-label="AI в действии · 04"><div class="wrap"><div class="txt"><i>AI в действии · 04</i><h2>Business Operations</h2><p class="lede">Сценарии связывают CRM, Telegram, почту и учёт.</p><ul class="pts"><li>Событие запускает сценарий</li><li>Системы обмениваются данными</li><li>Сотруднику ставится задача</li></ul></div></div></section>
+<section class="scene" aria-label="Трансформация · 01"><div class="wrap"><div class="txt"><i>Трансформация · 01</i><h2>Было: <em>хаос</em></h2><p class="lede">Заявки в мессенджерах, таблицы, ручной перенос данных.</p><p>Сотрудники тратят время на рутину, а информация теряется между системами.</p></div></div></section>
+<section class="scene" aria-label="Трансформация · 02"><div class="wrap"><div class="txt"><i>Трансформация · 02</i><h2>Всё собирается <em>воедино</em></h2><p class="lede">Разрозненные операции складываются в единые процессы.</p><p>Единые процессы вместо разрозненных действий.</p></div></div></section>
+<section class="scene" aria-label="Трансформация · 03"><div class="wrap"><div class="txt"><i>Трансформация · 03</i><h2>Архитектура</h2><p class="lede">Каждая часть бизнеса получает своё место и связи.</p><ul class="pts"><li>Клиентский уровень</li><li>Уровень логики и AI</li><li>Уровень данных и систем</li></ul></div></div></section>
+<section class="scene" aria-label="Трансформация · 04"><div class="wrap"><div class="txt"><i>Трансформация · 04</i><h2>Чистая <em>система</em></h2><p class="lede">Бизнес работает умнее.</p><ul class="pts"><li>Меньше ручной работы</li><li>Быстрее выполнение задач</li><li>Единые процессы</li><li>Работа 24/7</li><li>Масштабируемость</li></ul></div></div></section>
+<section class="scene" aria-label="Процесс · 01"><div class="wrap"><div class="txt"><i>Процесс · 01</i><h2>Анализ</h2><p class="lede">Разбираемся в задачах и процессах вашего бизнеса.</p><ul class="pts"><li>Изучаем текущую работу</li><li>Находим, что можно автоматизировать</li></ul></div></div></section>
+<section class="scene" aria-label="Процесс · 02"><div class="wrap"><div class="txt"><i>Процесс · 02</i><h2>Проектирование</h2><p class="lede">Продумываем структуру решения до начала разработки.</p><ul class="pts"><li>Схема процессов и систем</li><li>Согласование с вами</li></ul></div></div></section>
+<section class="scene" aria-label="Процесс · 03"><div class="wrap"><div class="txt"><i>Процесс · 03</i><h2>Разработка и интеграция</h2><p class="lede">Собираем решение и подключаем его к вашим системам.</p><ul class="pts"><li>Разработка</li><li>Интеграции с CRM, мессенджерами, сервисами</li></ul></div></div></section>
+<section class="scene" aria-label="Процесс · 04"><div class="wrap"><div class="txt"><i>Процесс · 04</i><h2>Запуск и сопровождение</h2><p class="lede">Запускаем и остаёмся рядом после старта.</p><ul class="pts"><li>Запуск в работу</li><li>Поддержка и доработки</li></ul></div></div></section>
+<section class="scene" aria-label="Технологии · 01"><div class="wrap"><div class="txt"><i>Технологии · 01</i><h2>Основа <em>решения</em></h2><p class="lede">Технологии подбираем под задачу, а не наоборот.</p><p>Ядро соединяется с моделями, интерфейсами и данными.</p></div></div></section>
+<section class="scene" aria-label="Технологии · 02"><div class="wrap"><div class="txt"><i>Технологии · 02</i><h2>Единая <em>архитектура</em></h2><p class="lede">AI Models, APIs, CRM, Telegram, Web Applications, Business Systems, Databases, Integrations.</p><div class="det" aria-live="polite"><b></b><p>Наведите на узел и увидите, что он делает.</p></div></div></div></section>
+<section class="scene" aria-label="О нас"><div class="wrap"><div class="txt"><i>О нас</i><h2>Практичные решения, <em>а не технологии ради технологий</em></h2><p class="lede">BAYRK &amp; CO — команда из Алматы. Мы берёмся за задачи, которые приносят бизнесу пользу.</p><div class="hint">Стоимость и заявка ниже</div></div></div></section>
+</main>
+<div id="hud" aria-hidden="true"></div>
+
+<section class="ls first" id="pricing"><div class="box">
+ <p class="kick rv">BAYRK &amp; CO — Стоимость</p>
+ <h2 class="rv" style="--d:.08s">Инвестиции в развитие <em>вашего бизнеса</em></h2>
+ <p class="sub rv" style="--d:.16s">Гибкая стоимость решений — от автоматизации отдельных задач до комплексной цифровизации бизнеса.</p>
+ <div class="pc-l rv" style="--d:.24s" id="pc-l"></div>
+ <p class="note rv" style="--d:.3s">Указана стартовая стоимость базовых решений. Окончательная стоимость рассчитывается индивидуально в зависимости от сложности, функциональности и масштаба проекта. Расходы на сторонние сервисы оплачиваются отдельно.</p>
+ <ul class="perks rv" style="--d:.36s"><li>Бесплатная первичная консультация</li><li>Индивидуальный расчёт стоимости проекта</li><li>Возможность дальнейшего технического сопровождения</li></ul>
+</div></section>
+<section class="ls" id="contact"><div class="box">
+ <p class="kick rv">BAYRK &amp; CO — Заявка</p>
+ <h2 class="rv" style="--d:.08s">Расскажите<br><em>о своей задаче.</em></h2>
+ <p class="sub rv" style="--d:.16s">Мы поможем подобрать интеллектуальное решение для вашего бизнеса.</p>
+ <div class="cgrid">
+ <form id="rq-f" class="rv" style="--d:.24s" novalidate>
+  <label>Имя<input name="n" autocomplete="name" required></label>
+  <label>Компания<input name="c" autocomplete="organization"></label>
+  <label>Контактный номер или Telegram<input name="k" autocomplete="tel" placeholder="+7 … или @username" required></label>
+  <label>Какая задача вас интересует?<select name="s" required><option value="">Выберите направление</option><option>AI Automation</option><option>AI Agents</option><option>Business Integration</option><option>Digital Solutions</option><option>Другое</option></select></label>
+  <label class="w">Дополнительная информация<textarea name="x" rows="3"></textarea></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="ct-b w"><button class="pill pri" id="rq-b" type="submit">Отправить заявку</button><a class="pill" href="https://wa.me/77000304942" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="pill" id="rq-tg" href="#" target="_blank" rel="noopener" hidden>Написать в Telegram</a></div>
+  <p id="rq-s" class="w" aria-live="polite"></p>
+ </form>
+ <div class="ci rv" style="--d:.32s"><div><span>E-mail</span><a href="mailto:bayrkcoo@gmail.com">bayrkcoo@gmail.com</a></div><div><span>Telegram</span><a href="https://t.me/bayrkcoo_bot" target="_blank" rel="noopener">@bayrkcoo_bot</a></div><div><span>Телефон</span><a href="tel:+77000304942">+7 700 030 49 42</a></div><div><span>WhatsApp</span><a href="https://wa.me/77000304942" target="_blank" rel="noopener">wa.me/77000304942</a></div><div><span>Адрес</span><p>Казахстан, г. Алматы, ул. Айтеке би, 194</p></div></div>
+ </div>
+ <footer class="foot"><a class="logo" href="#top"><b>BAYRK</b><span>&amp; CO</span></a><div><span>Связь</span><a href="mailto:bayrkcoo@gmail.com">bayrkcoo@gmail.com</a><br><a href="https://t.me/bayrkcoo_bot" target="_blank" rel="noopener">@bayrkcoo_bot</a><br><a href="tel:+77000304942">+7 700 030 49 42</a></div><div><span>Адрес</span><p>Казахстан, г. Алматы, ул. Айтеке би, 194</p></div><div class="cp">© BAYRK &amp; CO</div></footer>
+</div></section>
+
+<script>
+/* ===== engine: scroll-driven storytelling (native scroll + snap), themes, liquid transitions, typography, UI choreography ===== */
+(function(){
+var CFG={endpoint:'/api/lead',tg:'bayrkcoo_bot'};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(i){return document.getElementById(i);}var _s=7;function rn(){_s=(_s*16807)%2147483647;return(_s-1)/2147483646;}function cl(x){return Math.max(0,Math.min(1,x));}function lp(a,b,t){return a+(b-a)*t;}function sm(x){x=cl(x);return x*x*(3-2*x);}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var INC=['Анализ задачи','Проектирование решения','Разработка и интеграция','Запуск и сопровождение'];
+var PRICES=[{n:'AI Automation',d:'Автоматизация бизнес-процессов, обработки информации, документов и повторяющихся операций.',p:'От 90 000 ₸',x:[]},{n:'AI Agents',d:'Разработка интеллектуальных AI-агентов для взаимодействия с клиентами, обработки запросов и выполнения бизнес-задач.',p:'От 100 000 ₸',x:[]},{n:'Business Integration',d:'Интеграция CRM, мессенджеров, корпоративных платформ и внешних сервисов.',p:'От 80 000 ₸',x:[]},{n:'Digital Solutions',d:'Разработка Telegram-ботов, веб-сервисов, клиентских кабинетов и цифровых продуктов.',p:'От 50 000 ₸',x:['Telegram-боты — от 50 000 ₸','Landing Page — от 70 000 ₸','Корпоративные сайты — от 120 000 ₸','Веб-приложения — от 200 000 ₸']}];
+var scenes=[].slice.call(document.querySelectorAll('.scene')),NS=scenes.length;
+var AI=window.AI={sp:0,NS:NS,dark:false,R:{l:0,t:0,w:innerWidth,h:innerHeight},mx:0,my:0,blur:0};
+var ref=document.querySelector('#gridref .pane-ref'),ui=$('ui'),uis=[].slice.call(document.querySelectorAll('.uiw')),vp=$('vp'),ve=$('ve'),veil=$('veil'),hud=$('hud'),root=document.documentElement;
+var BND=[4.5,10.5,16.5,18.5],INK='#0F1013',STONE='#E8E5DD',txts=scenes.map(function(s){return s.querySelector('.txt');}),snapMode='',started=[0,0,0,0],startAt=[0,0,0,0],spd=scrollY/innerHeight,prevSp=spd,vel=0,lastT=0;
+root.classList.add('js');root.setAttribute('data-th','l');
+addEventListener('pointermove',function(e){AI.mx=e.clientX/innerWidth*2-1;AI.my=-(e.clientY/innerHeight*2-1);},{passive:true});
+/* animated typography: headings are split into masked words that rise in sync with the scroll */
+var HW=[];txts.forEach(function(t,i){[].forEach.call(t.querySelectorAll('h1,h2'),function(h){var words=[];(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));}else{var w=document.createElement('span');w.className='wd';var s=document.createElement('span');s.textContent=p;w.appendChild(s);frag.appendChild(w);words.push(s);}});c.parentNode.replaceChild(frag,c);}else if(c.nodeType===1&&c.tagName!=='BR')walk(c);});})(h);HW[i]=(HW[i]||[]).concat(words);});});
+/* liquid transition: a wavy front rises, the world changes colour while it is covered, then the front leaves */
+function drawVeil(p,t,toDark){if(p<=0||p>=1){veil.style.opacity=0;return;}veil.style.opacity=1;vp.style.fill=toDark?INK:STONE;
+ var cov=p<.5?p*2:1,unc=p<.5?0:(p-.5)*2,amp=15*Math.sin(Math.PI*(p<.5?cov:1-unc)),T=[],B=[],x,q,n=0;
+ for(x=0;x<=100;x+=4){var w=Math.sin(x*.12+t*2.1)*amp*.5+Math.sin(x*.27-t*1.5)*amp*.3;T.push(p<.5?100-cov*(108+amp)+amp*.6+(cov<1?w:0):-10);B.push(p<.5?110:100-unc*(108+amp)+amp*.6+(unc>0?w:0));n++;}
+ var d='M0 '+T[0].toFixed(1),k=0;for(x=0;x<=100;x+=4){d+=' L'+x+' '+T[k++].toFixed(1);}for(k=n-1;k>=0;k--)d+=' L'+(k*4)+' '+B[k].toFixed(1);vp.setAttribute('d',d+'Z');
+ var E=p<.5?T:B,e='M0 '+E[0].toFixed(1);for(k=0;k<n;k++)e+=' L'+(k*4)+' '+E[k].toFixed(1);ve.setAttribute('d',e);}
+function loop(now){requestAnimationFrame(loop);
+ var H=innerHeight,W=innerWidth,dt=Math.min(.1,Math.max(.001,(now-lastT)/1000||.016));lastT=now;
+ var raw=scrollY/H;spd=reduce?raw:spd+(raw-spd)*(1-Math.exp(-dt*9));var sp=spd;AI.sp=sp;
+ vel+=((Math.abs(sp-prevSp)/dt)-vel)*Math.min(1,dt*10);prevSp=sp;AI.blur=reduce?0:Math.min(2,Math.max(0,vel-.4)*1.1);
+ var pr=ref.getBoundingClientRect(),R=AI.R;R.l=pr.left;R.t=pr.top;R.w=pr.width;R.h=pr.height;
+ ui.style.cssText='left:'+pr.left.toFixed(1)+'px;top:'+pr.top.toFixed(1)+'px;width:'+pr.width.toFixed(1)+'px;height:'+pr.height.toFixed(1)+'px';
+ var out=cl((sp-(NS-1))/.9);
+ /* theme: light studio / dark studio — switches while the liquid front covers the screen */
+ var dark=(sp>=BND[0]&&sp<BND[1])||(sp>=BND[2]&&sp<BND[3]);if(dark!==AI.dark){AI.dark=dark;root.style.setProperty('--bg',dark?INK:STONE);root.setAttribute('data-th',dark?'d':'l');}
+ var vp_=0,toD=false;BND.forEach(function(b,i){var p=cl((sp-(b-.5))/1);if(p>0&&p<1){vp_=p;toD=(i%2===0);}});drawVeil(out>0?0:vp_,now/1000,toD);
+ for(var i=0;i<NS;i++){var d=sp-i,ad=Math.abs(d),t=txts[i];if(ad>1.2){if(t.style.visibility!=='hidden')t.style.visibility='hidden';continue;}
+  var o=cl(1-ad*1.9),sg=d>0?-1:1,hw_=HW[i];t.style.visibility=o>.01?'visible':'hidden';t.style.opacity=cl(o*2).toFixed(3);
+  if(hw_)hw_.forEach(function(w,k){w.style.transform='translateY('+(sg*(1-sm(cl(o*1.9-k*.1)))*118).toFixed(1)+'%)';});
+  var kd=t.children;for(var q3=0;q3<kd.length;q3++){var c=kd[q3];if(c.tagName==='H1'||c.tagName==='H2')continue;var oo=cl(o*1.7-q3*.09);c.style.opacity=oo.toFixed(3);c.style.transform='translateY('+(-d*(24+q3*9)).toFixed(1)+'px)';}}
+ var bf=AI.blur>.15?'blur('+AI.blur.toFixed(2)+'px)':'none';
+ uis.forEach(function(el,k){var m=cl(2.2-4*Math.abs(sp-(5+k)));el.style.opacity=m.toFixed(3);el.style.visibility=m>.02?'visible':'hidden';el.style.clipPath=m<.999?'inset(0 0 '+((1-sm(m))*100).toFixed(1)+'% 0)':'none';el.style.filter=bf;
+  if(m>.35){if(!started[k]||now-startAt[k]>11000){started[k]=1;startAt[k]=now;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');}}else if(m<.02)started[k]=0;});
+ var idx=Math.max(0,Math.min(NS-1,Math.round(sp)));hud.innerHTML=('0'+(idx+1)).slice(-2)+' / '+NS+'<i></i>';hud.style.setProperty('--pg',(sp/(NS-1)*100).toFixed(1)+'%');hud.style.opacity=(1-out).toFixed(2);
+ var m2=scrollY>(NS-1)*H+8?'y proximity':'y mandatory';if(m2!==snapMode){snapMode=m2;root.style.scrollSnapType=m2;}
+}
+requestAnimationFrame(loop);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+var pl=$('pc-l');
+PRICES.forEach(function(o){var r=document.createElement('div');r.className='pc-r';r.innerHTML='<div class="pc-m"><b>'+esc(o.n)+'</b><span>'+esc(o.d)+'</span></div><div class="pc-p">'+(o.p?esc(o.p):'Стоимость уточняется')+'</div><button class="pc-t" type="button" aria-expanded="false">Что входит</button><div class="pc-d"><div><ul>'+INC.map(function(s){return'<li>'+esc(s)+'</li>';}).join('')+'</ul>'+(o.x.length?'<h4>Стоимость по типам</h4><ul>'+o.x.map(function(s){return'<li>'+esc(s)+'</li>';}).join('')+'</ul>':'')+'</div></div>';var b=r.querySelector('.pc-t');b.addEventListener('click',function(){var on=r.classList.toggle('on');b.setAttribute('aria-expanded',on);b.textContent=on?'Свернуть':'Что входит';});pl.appendChild(r);});
+var cu=document.createElement('div');cu.className='pc-r';cu.innerHTML='<div class="pc-m"><b>Индивидуальный проект</b><span>Обсудим вашу задачу и подберём решение.</span></div><div class="pc-p">По запросу</div><a class="pill" href="#contact">Обсудить проект</a>';pl.appendChild(cu);
+[].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el);});
+var f=$('rq-f'),stt=$('rq-s'),sb=$('rq-b'),tgA=$('rq-tg'),busy=false,lastKey='',lastAt=0,rid=Math.random().toString(36).slice(2);
+if(CFG.tg){tgA.href='https://t.me/'+CFG.tg;tgA.hidden=false;}
+var CRE=/^(@\w{4,}|https?:\/\/t\.me\/\S+|\+?[\d\s()\-]{7,}|[^\s@]+@[^\s@]+\.[^\s@]+)$/;
+function bad(n,v){f.elements[n].classList.toggle('bad',v);return v;}
+function say(c,h){stt.className=c||'';stt.innerHTML=h;}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+ var d=new FormData(f),n=(d.get('n')||'').trim(),c=(d.get('c')||'').trim(),k=(d.get('k')||'').trim(),s=d.get('s')||'',x=(d.get('x')||'').trim(),err='';
+ if(bad('n',n.length<2))err=err||'Укажите имя.';if(bad('k',!CRE.test(k)))err=err||'Укажите номер телефона, Telegram (@username) или e-mail.';if(bad('s',!s))err=err||'Выберите, какая задача вас интересует.';
+ if(err){say('err',esc(err));return;}
+ var key=[n,k,s,x].join('|').toLowerCase();if(key===lastKey&&Date.now()-lastAt<60000){say('ok','Эта заявка уже отправлена. Мы свяжемся с вами.');return;}
+ busy=true;sb.disabled=true;say('','Отправляем…');
+ fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,company:c,contact:k,task:s,extra:x,website:(d.get('website')||''),rid:rid})})
+ .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw 0;});})
+ .then(function(){lastKey=key;lastAt=Date.now();say('ok','Спасибо за заявку! Мы свяжемся с вами в ближайшее время');f.reset();})
+ .catch(function(){say('err','Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или свяжитесь с нами через <a href="https://wa.me/77000304942" target="_blank" rel="noopener">WhatsApp</a>.');})
+ .then(function(){busy=false;sb.disabled=false;});});
+[].forEach.call(f.elements,function(el){el.addEventListener('input',function(){el.classList.remove('bad');});});
+
+[].forEach.call(document.querySelectorAll('.pill'),function(b){if(reduce)return;b.addEventListener('pointermove',function(e){var q=b.getBoundingClientRect();b.style.translate=((e.clientX-q.left-q.width/2)*.15)+'px '+((e.clientY-q.top-q.height/2)*.25)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== the Module: one set of cubes that builds every scene (hero lattice, services, transformation, process, technology) ===== */
+(function(){
+if(!window.THREE||!window.AI)return;
+var AI=window.AI,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=innerWidth<700,dpr=Math.min(devicePixelRatio||1,mob?1.5:1.75),i,j,k;
+function $(i){return document.getElementById(i);}var _s=7;function rn(){_s=(_s*16807)%2147483647;return(_s-1)/2147483646;}function cl(x){return Math.max(0,Math.min(1,x));}function lp(a,b,t){return a+(b-a)*t;}function sm(x){x=cl(x);return x*x*(3-2*x);}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var cv=$('gl'),r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(dpr);}catch(e){return;}
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,300),C=300;
+sc.add(new THREE.HemisphereLight(0xffffff,0x8a8a92,.7));var kl=new THREE.DirectionalLight(0xffffff,1.15);kl.position.set(7,11,8);sc.add(kl);var rl=new THREE.DirectionalLight(0xffd9c9,.55);rl.position.set(-9,4,-7);sc.add(rl);
+/* ---- shape language ---- */
+function SH(){return{L:[]};}
+function add(S,p,s,c,a,rr){S.L.push({p:p,s:s,c:c,a:a||null,r:rr||[0,0,0]});}
+function lat(S,cx,cy,cz,nx,ny,nz,gx,gy,gz,sx,sy,sz,c,a){for(var i=0;i<nx;i++)for(var j=0;j<ny;j++)for(var k=0;k<nz;k++)add(S,[cx+(i-(nx-1)/2)*gx,cy+(j-(ny-1)/2)*gy,cz+(k-(nz-1)/2)*gz],[sx,sy,sz],typeof c==='function'?c(i,j,k):c,typeof a==='function'?a(i,j,k):a);}
+function bar(S,p0,p1,n,s,c,a){for(var i=0;i<n;i++){var f=n===1?.5:i/(n-1);add(S,[lp(p0[0],p1[0],f),lp(p0[1],p1[1],f),lp(p0[2],p1[2],f)],[s,s,s],c,a);}}
+function flows(S,p0,p1,n,s,sp,pp){for(var i=0;i<n;i++)add(S,p0.slice(),[s,s,s],1,{t:'line',p0:p0,p1:p1,sp:sp,ph:i/n,pp:pp||0});}
+function fin(S){var L=S.L;if(L.length>C)L.length=C;var n=L.length;while(L.length<C){var o=L[(Math.random()*n)|0];L.push({p:o.p.slice(),s:[0,0,0],c:o.c,a:null,r:o.r.slice()});}L.sort(function(a,b){return(a.p[0]*.7+a.p[1]*1.3+a.p[2])-(b.p[0]*.7+b.p[1]*1.3+b.p[2]);});return S;}
+function wire(S,cx,cy,cz,w,h,d,n){var x0=cx-w/2,x1=cx+w/2,y0=cy-h/2,y1=cy+h/2,z0=cz-d/2,z1=cz+d/2;[[y0,z0],[y1,z0],[y0,z1],[y1,z1]].forEach(function(e){bar(S,[x0,e[0],e[1]],[x1,e[0],e[1]],n,.24,0);});[[x0,z0],[x1,z0],[x0,z1],[x1,z1]].forEach(function(e){bar(S,[e[0],y0,e[1]],[e[0],y1,e[1]],Math.max(2,Math.round(n*h/w)),.24,0);});[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(function(e){bar(S,[e[0],e[1],z0],[e[0],e[1],z1],Math.max(2,Math.round(n*d/w)),.24,2);});}
+var SHP={};
+/* hero: a 6x6x6 lattice with an accent core; light pulses travel through it */
+(function(){var S=SH();lat(S,0,0,0,6,6,6,1.15,1.15,1.15,.94,.94,.94,function(i,j,k){var core=(i===2||i===3)&&(j===2||j===3)&&(k===2||k===3);return core?1:((i%5===0||j%5===0||k%5===0)?0:2);},function(){return{t:'pulse'};});SHP.hero=fin(S);})();
+/* services 1: automation — a pile of inputs passes two gates and leaves as an ordered block */
+(function(){var S=SH();for(var q=0;q<16;q++)add(S,[-6.2+rn()*2,-1.2+rn()*2.4,(rn()-.5)*3],[.55+rn()*.4,.55+rn()*.4,.55+rn()*.4],2,null,[rn()*3,rn()*3,rn()*3]);
+[-1.6,1.6].forEach(function(x){for(var j=-1;j<=1;j++)for(var k=-1;k<=1;k++){if(!j&&!k)continue;add(S,[x,j*1.15,k*1.15],[.5,1,1],0);}});
+for(var q2=0;q2<13;q2++)add(S,[-6+q2,-2.2,0],[.92,.3,2.4],2);
+lat(S,5,-.4,0,3,3,2,1.1,1.1,1.1,.9,.9,.9,function(i,j,k){return(j===2&&i===1)?1:0;});flows(S,[-6.5,-1.1,0],[4,-1.1,0],5,.5,.1,0);SHP.auto=fin(S);})();
+/* services 2: agents — a core with four nodes, tasks travel out and results return */
+(function(){var S=SH();lat(S,0,0,0,3,3,3,1.15,1.15,1.15,.95,.95,.95,function(i,j,k){return(i===1&&j===1&&k===1)?1:0;});[[-6,3.3],[6,3.3],[-6,-3.3],[6,-3.3]].forEach(function(p){lat(S,p[0],p[1],0,2,2,2,1.05,1.05,1.05,.85,.85,.85,2);bar(S,[p[0]*.3,p[1]*.3,0],[p[0]*.78,p[1]*.78,0],5,.24,2);flows(S,[p[0]*.3,p[1]*.3,0],[p[0]*.78,p[1]*.78,0],1,.42,.35,1);});SHP.agent=fin(S);})();
+/* services 3: integration — separate systems dock into one structure */
+(function(){var A=SH(),D=SH(),B=[[-1,1],[1,1],[-1,-1],[1,-1]];B.forEach(function(b,q){lat(A,b[0]*9.5,b[1]*5.2,q%2?-3:3,3,2,2,1.05,1.05,1.05,.9,.9,.9,0);lat(D,b[0]*3.7,b[1]*1.9,0,3,2,2,1.05,1.05,1.05,.9,.9,.9,0);bar(D,[b[0]*1.1,b[1]*.6,0],[b[0]*2.2,b[1]*1.1,0],3,.34,1);});lat(A,0,0,0,2,2,2,1.05,1.05,1.05,.95,.95,.95,1);lat(D,0,0,0,2,2,2,1.05,1.05,1.05,.95,.95,.95,1);SHP.integA=fin(A);SHP.integ=fin(D);})();
+/* services 4: digital — layers and a device assemble into a product */
+(function(){var A=SH(),D=SH();for(var k=0;k<3;k++){lat(A,0,(k-1)*9,0,6,1,4,1.1,1,1.1,1,.5,1,k===1?2:0);lat(D,0,(k-1)*1.9,0,6,1,4,1.1,1,1.1,1,.55,1,k===1?2:(k===2?3:0));}lat(A,11,0,0,2,5,1,1.05,1.05,1,.9,.9,.4,0);lat(D,5.8,0,0,2,5,1,1.05,1.05,1,.9,.9,.4,function(i,j){return j===3?1:0;});
+[[-2.7,-1.7],[2.7,-1.7],[-2.7,1.7],[2.7,1.7]].forEach(function(c){bar(D,[c[0],-1.9,c[1]],[c[0],1.9,c[1]],3,.3,2);});[[-1,-1],[1,-1],[0,1]].forEach(function(c){add(D,[c[0]*1.6,2.35,c[1]*.9],[.6,.35,.6],1);});SHP.digA=fin(A);SHP.dig=fin(D);})();
+/* transformation: chaos -> merged operations -> architecture -> one clean system */
+(function(){var S=SH();for(var q=0;q<C-14;q++){var s=.5+rn()*.6;add(S,[(rn()-.5)*19,(rn()-.5)*10,(rn()-.5)*12],[s,s,s],rn()<.6?(rn()<.5?0:2):3,null,[rn()*3,rn()*3,rn()*3]);}for(var q2=0;q2<14;q2++)add(S,[(rn()-.5)*17,(rn()-.5)*9,(rn()-.5)*10],[.7,.7,.7],1,null,[rn()*3,rn()*3,rn()*3]);SHP.chaos=fin(S);})();
+(function(){var S=SH();for(var z=-1;z<=1;z++)for(var c=0;c<8;c++){var h=2+((c*5+z*3+9)%4);for(var q=0;q<h;q++)add(S,[-7+c*2,-3+q*1.08,z*2.3],[.95,.95,.95],q===h-1?1:(c%2?0:2));}SHP.merge=fin(S);})();
+(function(){var S=SH();for(var l=0;l<3;l++)for(var k=0;k<4;k++){lat(S,(k-1.5)*3.6,(l-1)*3.1,0,2,1,2,1.1,1,1.1,1,.85,1,l===1?2:0);if(l<2)bar(S,[(k-1.5)*3.6,(l-1)*3.1+.6,0],[(k-1.5)*3.6,l*3.1-.6+0,0],2,.3,1);}for(var l2=0;l2<3;l2++)bar(S,[-5.4,(l2-1)*3.1,0],[5.4,(l2-1)*3.1,0],10,.2,2);SHP.arch=fin(S);})();
+(function(){var S=SH();lat(S,0,-1.2,0,5,1,5,1.55,1,1.55,1.1,.4,1.1,function(i,j,k){return(i===2&&k===2)?1:((i===2||k===2)?0:2);});bar(S,[0,-.4,0],[0,2.6,0],4,.9,0);flows(S,[-4,-.6,0],[4,-.6,0],3,.4,.2,0);flows(S,[0,-.6,-4],[0,-.6,4],3,.4,.2,0);SHP.clean=fin(S);})();
+/* process: analyse -> design -> build -> launch */
+(function(){var S=SH();for(var q=0;q<80;q++){var a=rn()*6.283,b=Math.acos(2*rn()-1),rr=4.2*Math.cbrt(rn()),s=.55+rn()*.4;add(S,[rr*Math.sin(b)*Math.cos(a),rr*Math.cos(b),rr*Math.sin(b)*Math.sin(a)],[s,s,s],rn()<.5?2:0,{t:'scan'},[rn()*3,rn()*3,rn()*3]);}SHP.p1=fin(S);})();
+(function(){var S=SH();wire(S,-4.2,1.4,0,4,2.4,2.4,4);wire(S,.6,-1.4,0,3.6,2.2,2.2,4);wire(S,4.8,1.2,0,3.2,2,2,4);bar(S,[-2.1,.5,0],[-1.2,-.2,0],3,.3,1);bar(S,[2.4,-.5,0],[3.2,.4,0],3,.3,1);SHP.p2=fin(S);})();
+(function(){var S=SH();lat(S,-4.2,1.4,0,2,2,2,1.1,1.1,1.1,.95,.95,.95,0);lat(S,.6,-1.4,0,2,2,2,1.1,1.1,1.1,.95,.95,.95,2);lat(S,4.8,1.2,0,2,2,2,1.1,1.1,1.1,.95,.95,.95,0);bar(S,[-3,.8,0],[-.5,-.8,0],5,.32,1);bar(S,[1.8,-.8,0],[3.8,.6,0],5,.32,1);flows(S,[-3,.8,0],[-.5,-.8,0],2,.44,.3,0);flows(S,[1.8,-.8,0],[3.8,.6,0],2,.44,.3,0);SHP.p3=fin(S);})();
+(function(){var S=SH();lat(S,0,-1.6,0,7,1,7,1.15,1,1.15,1,.4,1,0,function(){return{t:'wave'};});bar(S,[0,-.6,0],[0,2.6,0],4,.9,1,{t:'pulse'});SHP.p4=fin(S);})();
+/* technology: core and nodes */
+var TN=[];for(i=0;i<8;i++){var ta=i/8*6.283-1.5708;TN.push([Math.cos(ta)*5.4,Math.sin(ta)*3.1,Math.sin(ta*2)*1.2]);}
+(function(){var S=SH();lat(S,0,0,0,2,2,2,1.05,1.05,1.05,.95,.95,.95,1);[0,2,4,6].forEach(function(q){var p=TN[q];add(S,p.slice(),[1.5,1.5,1.5],0);bar(S,[p[0]*.2,p[1]*.2,p[2]*.2],[p[0]*.85,p[1]*.85,p[2]*.85],5,.26,2);flows(S,[p[0]*.2,p[1]*.2,p[2]*.2],[p[0]*.85,p[1]*.85,p[2]*.85],1,.4,.3,0);});SHP.tech1=fin(S);})();
+(function(){var S=SH();lat(S,0,0,0,2,2,2,1.05,1.05,1.05,.95,.95,.95,1);TN.forEach(function(p){add(S,p.slice(),[1.5,1.5,1.5],0);bar(S,[p[0]*.2,p[1]*.2,p[2]*.2],[p[0]*.85,p[1]*.85,p[2]*.85],5,.26,2);flows(S,[p[0]*.2,p[1]*.2,p[2]*.2],[p[0]*.85,p[1]*.85,p[2]*.85],1,.38,.3,0);});SHP.tech2=fin(S);})();
+(function(){var S=SH();bar(S,[-3.2,-2.4,0],[-3.2,2.4,0],6,.95,0);bar(S,[3.2,-2.4,0],[3.2,2.4,0],6,.95,0);bar(S,[-3.2,3.4,0],[3.2,3.4,0],8,.95,0);add(S,[0,-1.2,0],[1.1,1.1,1.1],1);SHP.about=fin(S);})();
+/* timeline of states along the scroll */
+var KF=[{sp:0,s:SHP.hero},{sp:1,s:SHP.auto},{sp:2,s:SHP.agent},{sp:2.55,s:SHP.integA,amp:.4},{sp:3,s:SHP.integ,amp:.5},{sp:3.55,s:SHP.digA,amp:.4},{sp:4,s:SHP.dig,amp:.5},{sp:8.2,s:SHP.dig},{sp:9,s:SHP.chaos},{sp:10,s:SHP.merge},{sp:11,s:SHP.arch},{sp:12,s:SHP.clean},{sp:13,s:SHP.p1},{sp:14,s:SHP.p2},{sp:15,s:SHP.p3},{sp:16,s:SHP.p4},{sp:17,s:SHP.tech1},{sp:18,s:SHP.tech2},{sp:19,s:SHP.about}];
+/* camera path: one pose per scene, interpolated */
+var AZ=[.45,-.5,.35,-.45,.5,0,0,0,0,-.35,.3,-.25,.4,.3,-.3,.35,-.25,.4,-.4,0],EL=[.3,.28,.33,.3,.36,.3,.3,.3,.3,.2,.28,.32,.38,.3,.34,.3,.4,.3,.32,.22],RAD=[4.9,7.2,7.4,7,6.4,6.4,6.4,6.4,6.4,10.5,8.5,7.5,6,5.4,6,6,5.2,6.4,7,5.6];
+/* instanced cubes */
+var geo=new THREE.BoxGeometry(1,1,1),mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5,metalness:.12}),inst=new THREE.InstancedMesh(geo,mat,C);inst.frustumCulled=false;inst.setColorAt(0,new THREE.Color(1,1,1));sc.add(inst);
+var sc2=document.createElement('canvas');sc2.width=sc2.height=128;var sx=sc2.getContext('2d'),sg=sx.createRadialGradient(64,64,0,64,64,64);sg.addColorStop(0,'rgba(0,0,0,.9)');sg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=sg;sx.fillRect(0,0,128,128);
+var shd=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc2),transparent:true,opacity:.28,depthWrite:false}));shd.rotation.x=-Math.PI/2;shd.position.y=-5.2;shd.scale.set(22,22,1);sc.add(shd);
+var PAL={l:[new THREE.Color(0x1c1e25),new THREE.Color(0xFF4D1F),new THREE.Color(0x9a9ca4),new THREE.Color(0xfbf9f4)],d:[new THREE.Color(0xe9e5dc),new THREE.Color(0xFF5A2E),new THREE.Color(0x5c5f69),new THREE.Color(0xffffff)]},cur=[new THREE.Color(),new THREE.Color(),new THREE.Color(),new THREE.Color()],th=0,cA=new THREE.Color(),cB=new THREE.Color();
+var dum=new THREE.Object3D(),RV=[],DL=[];for(i=0;i<C;i++){RV.push([Math.sin(i*12.9898)*1.6,Math.cos(i*7.233)*1.2,Math.sin(i*3.17)*1.6]);DL.push((Math.abs(Math.sin(i*43.758))*1)%1);}
+var INIT=[];for(i=0;i<C;i++)INIT.push([(rn()-.5)*30,(rn()-.5)*18,(rn()-.5)*20]);
+var PA=[0,0,0],PB=[0,0,0],hv=new THREE.Vector3(),hov=null;
+function posOf(cd,t,o){var a=cd.a,p=cd.p;if(a){if(a.t==='line'){var f=((t*a.sp+a.ph)%1+1)%1;if(a.pp){f=f<.5?f*2:2-f*2;f=f*f*(3-2*f);}o[0]=lp(a.p0[0],a.p1[0],f);o[1]=lp(a.p0[1],a.p1[1],f);o[2]=lp(a.p0[2],a.p1[2],f);return;}if(a.t==='wave'){o[0]=p[0];o[1]=p[1]+Math.sin(Math.hypot(p[0],p[2])*1.1-t*2.6)*.45;o[2]=p[2];return;}}o[0]=p[0];o[1]=p[1];o[2]=p[2];}
+function accOf(cd,t,x,y,z){var a=cd.a;if(!a)return cd.c===1?1:0;if(a.t==='line')return 1;if(a.t==='pulse'){var ph=(x+y+z)*.32-(((t*.9)%9)-4.5);return Math.max(cd.c===1?.9:0,Math.exp(-ph*ph*.9));}if(a.t==='scan'){var sy=Math.sin(t*1.1)*3.6;return Math.exp(-(y-sy)*(y-sy)*3);}if(a.t==='wave'){return Math.max(0,Math.sin(Math.hypot(x,z)*1.1-t*2.6))*.9;}return cd.c===1?1:0;}
+/* labels that point at parts of the structure */
+var ANC=[{sc:1,it:[['Приём',[-5.4,1.9,0]],['Обработка',[-1.6,2.3,0]],['Передача',[1.6,3.4,0]],['Результат',[5,2.3,0]]]},{sc:2,it:[['Клиенты',[-6,4.7,0]],['Сотрудники',[6,4.7,0]],['Данные',[-6,-1.9,0]],['Сценарии',[6,-1.9,0]]]},{sc:3,it:[['CRM',[-3.7,3.2,0]],['Мессенджеры',[3.7,3.2,0]],['Платформы',[-3.7,-.6,0]],['Сервисы',[3.7,-.6,0]]]},{sc:4,it:[['Интерфейс',[0,3,0]],['Логика',[-3.4,.8,0]],['Данные',[-3.4,-2.4,0]],['Устройство',[5.8,3,0]]]},{sc:18,tech:1,it:TN.map(function(p,q){return[['AI Models','APIs','CRM','Telegram','Web Applications','Business Systems','Databases','Integrations'][q],[p[0],p[1]+.9,p[2]]];})}];
+var TR=['Понимают запросы и принимают решения','Связывают сервисы между собой','Хранят клиентов и сделки','Канал общения с клиентами и командой','Кабинеты и веб-сервисы','Учёт и внутренние процессы компании','Хранение и поиск данных','Обмен данными между системами'],LBS=$('labels'),detEl=document.querySelector('.det'),dB=detEl?detEl.querySelector('b'):null,dP=detEl?detEl.querySelector('p'):null;
+ANC.forEach(function(g){g.els=g.it.map(function(a,n){var d=document.createElement('div');d.className='lb'+(a[1][0]>0?' r':'');d.innerHTML='<b>'+a[0]+'</b>';d.tabIndex=0;d.setAttribute('role','button');LBS.appendChild(d);var on=function(){hov={g:g,n:n};},off=function(){if(hov&&hov.g===g&&hov.n===n)hov=null;};d.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on();});d.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')off();});d.addEventListener('focus',on);d.addEventListener('blur',off);d.addEventListener('click',function(){if(hov&&hov.g===g&&hov.n===n)off();else on();});return d;});});
+function rs(){var W=innerWidth,H=innerHeight;r.setSize(W,H,false);cam.aspect=W/H;}rs();addEventListener('resize',rs);
+var t=0,ck=new THREE.Clock(),introT=0,slow=0;
+(function fr(){requestAnimationFrame(fr);var dt=Math.min(ck.getDelta(),.1);if(!reduce){t+=dt;introT+=dt;}
+var sp=AI.sp,W=innerWidth,H=innerHeight,R=AI.R,cx=R.l+R.w/2,cy=R.t+R.h/2,m_=Math.min(R.w,R.h),out=cl((sp-19)/.9),vis=(1-sm((sp-4.6)/.3))+sm((sp-8.5)/.45);vis=Math.min(1,vis)*(1-out);
+cv.style.opacity=vis.toFixed(3);cv.style.filter=AI.blur>.15?'blur('+AI.blur.toFixed(2)+'px)':'none';
+if(vis<.01){ANC.forEach(function(g){g.els.forEach(function(d){d.style.visibility='hidden';});});return;}
+/* theme palette */
+var thT=AI.dark?1:0;th+=(thT-th)*Math.min(1,dt*10);for(i=0;i<4;i++)cur[i].copy(PAL.l[i]).lerp(PAL.d[i],th);shd.material.opacity=lp(.26,.5,th);kl.intensity=lp(1.15,1.4,th);
+/* camera path */
+var i0=Math.max(0,Math.min(18,Math.floor(sp))),fq=cl(sp-i0),fz=sm(fq),az=lp(AZ[i0],AZ[i0+1],fz),el=lp(EL[i0],EL[i0+1],fz),rad=lp(RAD[i0],RAD[i0+1],fz)*(1+.1*Math.sin(Math.PI*fq)),z=3.8*rad*H/Math.max(260,m_);
+cam.position.set(z*Math.sin(az)*Math.cos(el),z*Math.sin(el),z*Math.cos(az)*Math.cos(el));cam.lookAt(0,0,0);cam.setViewOffset(W,H,-(cx-W/2),-(cy-H/2),W,H);cam.updateMatrixWorld();
+/* morph between shapes */
+var kk=0;for(i=0;i<KF.length-1;i++)if(sp>=KF[i].sp)kk=i;var K0=KF[kk],K1=KF[Math.min(kk+1,KF.length-1)],f=K1===K0?0:cl((sp-K0.sp)/(K1.sp-K0.sp)),fe=sm(f),amp=K1.amp||1,bellW=Math.sin(Math.PI*f),intro=reduce?1:cl(introT/3.2),heroW=sp<.55?1-sm(sp/.55):0,mx=AI.mx,my=AI.my;
+var A=K0.s.L,B=K1.s.L;
+for(i=0;i<C;i++){var a=A[i],b=B[i],ff=cl((fe-DL[i]*.42)/.58),ffs=sm(ff),bell=Math.sin(Math.PI*ffs)*amp;
+ posOf(a,t,PA);posOf(b,t,PB);var x=lp(PA[0],PB[0],ffs)+RV[i][0]*bell,y=lp(PA[1],PB[1],ffs)+RV[i][1]*bell,zz=lp(PA[2],PB[2],ffs)+RV[i][2]*bell;
+ var ac=lp(accOf(a,t,PA[0],PA[1],PA[2]),accOf(b,t,PB[0],PB[1],PB[2]),ffs),ca=cur[a.c],cb=cur[b.c];cA.copy(ca).lerp(cb,ffs);
+ var sx=lp(a.s[0],b.s[0],ffs),sy=lp(a.s[1],b.s[1],ffs),sz=lp(a.s[2],b.s[2],ffs),rx=lp(a.r[0],b.r[0],ffs),ry=lp(a.r[1],b.r[1],ffs),rz=lp(a.r[2],b.r[2],ffs);
+ if(intro<1){var ik=sm(cl((intro-DL[i]*.55)/.45));x=lp(INIT[i][0],x,ik);y=lp(INIT[i][1],y,ik);zz=lp(INIT[i][2],zz,ik);sx*=ik;sy*=ik;sz*=ik;rx*=1-ik;ry*=1-ik;rz*=1-ik;}
+ /* local reaction: cubes near the cursor (hero) or near a hovered label lift and light up */
+ var inf=0;if(heroW>.02&&!reduce){hv.set(x,y,zz).project(cam);var dx=hv.x-mx,dy=hv.y-my;inf=Math.exp(-(dx*dx*1.6+dy*dy)*26)*heroW;}
+ if(hov){var P=hov.g.it[hov.n][1],d2=(x-P[0])*(x-P[0])+(y-(P[1]-.9*(hov.g.tech?1:0)))*(y-(P[1]-.9*(hov.g.tech?1:0)))+(zz-P[2])*(zz-P[2]);inf=Math.max(inf,Math.exp(-d2*.22)*sm(cl(1.9-3*Math.abs(sp-hov.g.sc))));}
+ if(inf>.01){zz+=.7*inf;ac=Math.max(ac,inf*.95);}
+ cA.lerp(cur[1],cl(ac));var pulse=1+.1*ac;
+ dum.position.set(x,y,zz);dum.rotation.set(rx,ry,rz);dum.scale.set(sx*pulse,sy*pulse,sz*pulse);dum.updateMatrix();inst.setMatrixAt(i,dum.matrix);inst.setColorAt(i,cA);}
+inst.instanceMatrix.needsUpdate=true;if(inst.instanceColor)inst.instanceColor.needsUpdate=true;
+/* labels */
+ANC.forEach(function(g){var w=cl(1.9-3*Math.abs(sp-g.sc))*vis;g.els.forEach(function(d,n){var P=g.it[n][1];hv.set(P[0],P[1],P[2]).project(cam);d.style.opacity=w.toFixed(3);d.style.visibility=w>.02?'visible':'hidden';d.style.transform='translate('+((hv.x*.5+.5)*W).toFixed(1)+'px,'+((-hv.y*.5+.5)*H).toFixed(1)+'px)';d.classList.toggle('on',!!hov&&hov.g===g&&hov.n===n);});});
+if(dB){if(hov&&hov.g.tech){dB.textContent=hov.g.it[hov.n][0];dP.textContent=TR[hov.n];}else{dB.textContent='';dP.textContent='Наведите на узел и увидите, что он делает.';}}
+if(dt>.034){if(++slow>50&&r.getPixelRatio()>1){r.setPixelRatio(Math.max(1,r.getPixelRatio()-.25));slow=0;rs();}}else slow=Math.max(0,slow-1);
+r.render(sc,cam);})();
+})();
+</script>
+</body>
+</html>
+<<<<<<<< HEAD:public/index.html
+========
+
+</body></html>
+>>>>>>>> 32a53a91c1c01c0c77c5c6db5499d5f11b041d90:index.html
