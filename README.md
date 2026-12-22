@@ -2,12 +2,15 @@
 
 Статический сайт (`public/index.html`) + серверная функция `netlify/functions/lead.js`, которая принимает форму
 на `POST /api/lead` и отправляет заявку в Telegram через бота **@bayrkcoo_bot**.
+Форма принимает только номер телефона (+7 …); Telegram бота не показывается на сайте.
 Подтверждение «Спасибо за заявку!» показывается только после успешного ответа Telegram API.
 Токен бота нигде в коде не хранится — только в Environment Variables на Netlify.
 
 ## Структура
 ```
-public/index.html              сайт (один файл; шрифты Google Fonts и Three.js подключаются с CDN)
+public/index.html              сайт THE PORTAL (HTML+CSS+JS в одном файле)
+public/assets, fonts, vendor   текстуры, HDRI, шрифты Inter/JetBrains Mono (OFL), Three.js r128, GSAP — всё локально, без CDN
+public/robots.txt, sitemap.xml, og-image.jpg, favicon.*  SEO-файлы
 api/lead.js                    общий обработчик заявок (валидация, защита, отправка в Telegram)
 netlify/functions/lead.js      адаптер Netlify -> api/lead.js
 netlify.toml                   publish=public, functions=netlify/functions, редирект /api/lead
